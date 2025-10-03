@@ -1,0 +1,55 @@
+{% extends 'dds/base.html' %}
+{% load static %}
+{% block styles %}<link rel="stylesheet" href="{% static 'dds/css/form.css' %}">{% endblock %}
+{% block content %}
+<section class="card">
+    <h2>Добавить запись</h2>
+    <form method="post" class="form">
+        {% csrf_token %}
+        <label>Дата и время
+            <input type="datetime-local" name="created_at">
+        </label>
+
+        <label>Статус
+            <select name="status">
+                {% for s in statuses %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Тип
+            <select id="sel-type" name="type">
+                {% for t in types %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}
+            </select>
+        </label>
+
+        <label>Категория
+            <select id="sel-category" name="category">
+                {% for c in categories %}<option value="{{ c.id }}" data-type="{{ c.type.id }}">{{ c.name }}</option>{% endfor %}
+            </select>
+        </label>
+
+        <label>Подкатегория
+            <select id="sel-subcategory" name="subcategory">
+                {% for sc in subcategories %}
+                <option value="{{ sc.id }}" data-category="{{ sc.category.id }}">{{ sc.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Сумма (₽)
+            <input type="number" step="0.01" name="amount" required>
+        </label>
+
+        <label>Комментарий
+            <textarea name="comment" rows="3"></textarea>
+        </label>
+
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Сохранить</button>
+            <a class="btn btn-muted" href="{% url 'dds:index' %}">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

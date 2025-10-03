@@ -1,0 +1,32 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 16px;
+}
+
+.box {
+    background: #1c2128;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #2a2f36;
+    box-shadow: 0 0 12px rgba(0,0,0,0.5);
+    transition: 0.2s;
+}
+
+.box:hover {
+    border-color: var(--accent);
+    box-shadow: var(--accent-glow);
+}
+
+.box h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--accent);
+    text-shadow: var(--accent-glow);
+}
+
+.box ul {
+    padding-left: 18px;
+    margin: 0;
+    color: var(--text);
+}

@@ -1,0 +1,27 @@
+{% extends 'dds/base.html' %}
+{% load static %}
+{% block styles %}<link rel="stylesheet" href="{% static 'dds/css/directories.css' %}">{% endblock %}
+{% block content %}
+<section class="card">
+    <h2>Справочники</h2>
+
+    <div class="grid">
+        <div class="box">
+            <h3>Статусы</h3>
+            <ul>{% for s in statuses %}<li>{{ s.name }}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+        </div>
+        <div class="box">
+            <h3>Типы</h3>
+            <ul>{% for t in types %}<li>{{ t.name }}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+        </div>
+        <div class="box">
+            <h3>Категории</h3>
+            <ul>{% for c in categories %}<li>{{ c.name }} — {{ c.type.name }}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+        </div>
+        <div class="box">
+            <h3>Подкатегории</h3>
+            <ul>{% for sc in subcategories %}<li>{{ sc.name }} — {{ sc.category.name }}</li>{% empty %}<li>—</li>{% endfor %}</ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

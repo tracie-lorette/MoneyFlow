@@ -1,0 +1,92 @@
+{% extends 'dds/base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'dds/css/index.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Последние движения</h1>
+    <p class="muted">Просмотр таблицы и быстрый доступ к добавлению.</p>
+</section>
+
+<section class="card filters">
+    <label>Дата:
+        <input type="date" id="filter-date">
+    </label>
+
+    <label>Статус:
+        <select id="sel-status">
+            <option value="">Все</option>
+            {% for s in statuses %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Тип:
+        <select id="sel-type">
+            <option value="">Все</option>
+            {% for t in types %}
+            <option value="{{ t.id }}">{{ t.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Категория:
+        <select id="sel-category">
+            <option value="">Все</option>
+            {% for c in categories %}
+            <option value="{{ c.id }}" data-type="{{ c.type.id }}">{{ c.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Подкатегория:
+        <select id="sel-subcategory">
+            <option value="">Все</option>
+            {% for sc in subcategories %}
+            <option value="{{ sc.id }}" data-category="{{ sc.category.id }}">{{ sc.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+</section>
+
+<section class="card">
+    <table class="records-table">
+        <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Статус</th>
+            <th>Тип</th>
+            <th>Категория</th>
+            <th>Подкатегория</th>
+            <th>Сумма</th>
+            <th>Комментарий</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in records %}
+        <tr>
+            <td data-date="{{ r.created_at|date:'Y-m-d' }}">{{ r.created_at|date:"Y-m-d H:i" }}</td>
+            <td data-id="{{ r.status.id }}">{{ r.status }}</td>
+            <td data-id="{{ r.type.id }}">{{ r.type }}</td>
+            <td data-id="{{ r.category.id }}">{{ r.category.name }}</td>
+            <td data-id="{{ r.subcategory.id }}">{{ r.subcategory.name }}</td>
+            <td>{{ r.amount }} ₽</td>
+            <td>{{ r.comment|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="muted">Записей пока нет — добавь первую!</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'dds/js/filter.js' %}"></script>
+<script src="{% static 'dds/js/filter-table.js' %}"></script>
+{% endblock %}
